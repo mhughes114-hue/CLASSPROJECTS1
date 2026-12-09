@@ -1,0 +1,75 @@
+// Program: Landscaping Customer File Merge
+// Purpose: Merges sorted customer files from Geraldine's and Gerard's
+//          Landscaping Services into a single sorted master file by Customer ID.
+
+start
+   Declarations
+      num geraldineID
+      string geraldineName
+      string geraldineCity
+      num geraldinePrice
+
+      num geraldID
+      string geraldName
+      string geraldCity
+      num geraldPrice
+
+      num HIGH_ID = 999999
+      string bothFilesDone = "N"
+
+      InputFile geraldineFile
+      InputFile geraldFile
+      OutputFile mergedCustomers
+
+   getReady()
+   while bothFilesDone = "N"
+      detailLoop()
+   endwhile
+   finish()
+stop
+
+getReady()
+   open geraldineFile "Geraldines Businesses.csv"
+   open geraldFile "Geralds Businesses.csv"
+   open mergedCustomers "MergedCustomers.csv"
+   readGeraldine()
+   readGerald()
+   checkBoth()
+return
+
+readGeraldine()
+   input geraldineID, geraldineName, geraldineCity, geraldinePrice from geraldineFile
+   if eof then
+      geraldineID = HIGH_ID
+   endif
+return
+
+readGerald()
+   input geraldID, geraldName, geraldCity, geraldPrice from geraldFile
+   if eof then
+      geraldID = HIGH_ID
+   endif
+return
+
+checkBoth()
+   if geraldineID = HIGH_ID AND geraldID = HIGH_ID then
+      bothFilesDone = "Y"
+   endif
+return
+
+detailLoop()
+   if geraldineID < geraldID then
+      output geraldineID, geraldineName, geraldineCity, geraldinePrice to mergedCustomers
+      readGeraldine()
+   else
+      output geraldID, geraldName, geraldCity, geraldPrice to mergedCustomers
+      readGerald()
+   endif
+   checkBoth()
+return
+
+finish()
+   close geraldineFile
+   close geraldFile
+   close mergedCustomers
+return
