@@ -6,6 +6,9 @@ gui = tk.Tk()
 gui.geometry("300x300")
 gui.title("CampFire")
 
+##LblName = tk.Label(gui, text = "Emp Name")
+## TxtName =
+
 ## FrmWindow = tk.Frame(gui)
 label = tk.Label(gui, text="Enter your name")
 txtInput = tk.Entry(gui)
